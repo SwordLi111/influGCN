@@ -1,0 +1,13 @@
+# data is not distributed with the code
+data/
+# run outputs
+checkpoints/
+results/
+logs/
+*.pth
+
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store

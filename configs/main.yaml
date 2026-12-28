@@ -1,0 +1,28 @@
+# Main config for the cross-variable estimation backdoor (paper experiments).
+# Override per run: --seed K --set generator_type=gcn poison_select=random ...
+Train:
+    batch_size: 64
+    learning_rate: 0.0001
+    attack_lr: 0.005
+    num_epochs: 100        # Stage 1 (surrogate + generator)
+    victim_epochs: 50      # Stage 2, per fresh victim
+    warmup: 10
+    surrogate_name: FEDformer
+    victims: [FEDformer, Autoformer, Transformer, iTransformer]
+    eval_clean_victim: true   # also train an unpoisoned victim -> reference attack MAE
+    dataset: JLAB
+    pattern_type: spike_7
+    seq_len: 24
+    mask_len: 12
+    trigger_len: 4
+    pattern_len: 7
+    bef_tgr_len: 5
+    lam_norm: 0.05
+    alpha_t: 0.05
+    epsilon: 0.2
+    hidden_dim: 64
+    val_len: 400           # first 400 h of the held-out period -> validation
+    generator_type: influence_gcn   # gcn | influence_gcn | crossattn_gcn | random
+    poison_select: loss             # loss | random
+    atk_var_indices: [0, 1, 2]
+    mask_var_indices: [3, 4, 5]
